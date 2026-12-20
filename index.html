@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>SkillForge — Learn. Build. Level Up.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" data-route="dashboard" aria-label="SkillForge dashboard">
+        <span class="brand-mark"><i class="fa-solid fa-fire-flame-curved"></i></span>
+        <span>Skill<span>Forge</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <p class="nav-label">LEARN</p>
+        <a href="#dashboard" class="nav-item active" data-route="dashboard"><i class="fa-solid fa-grid-2"></i><span>Dashboard</span></a>
+        <a href="#explore" class="nav-item" data-route="explore"><i class="fa-solid fa-compass"></i><span>Explore Skills</span></a>
+        <a href="#learning" class="nav-item" data-route="learning"><i class="fa-solid fa-book-open"></i><span>My Learning</span></a>
+        <a href="#quizzes" class="nav-item" data-route="quizzes"><i class="fa-solid fa-circle-question"></i><span>Quizzes</span></a>
+        <a href="#practice" class="nav-item" data-route="practice"><i class="fa-solid fa-code"></i><span>Coding Practice</span></a>
+        <a href="#challenges" class="nav-item" data-route="challenges"><i class="fa-solid fa-bolt"></i><span>Daily Challenges</span></a>
+        <p class="nav-label">GROW</p>
+        <a href="#achievements" class="nav-item" data-route="achievements"><i class="fa-solid fa-trophy"></i><span>Achievements</span></a>
+        <a href="#profile" class="nav-item" data-route="profile"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+        <a href="#settings" class="nav-item" data-route="settings"><i class="fa-solid fa-sliders"></i><span>Settings</span></a>
+      </nav>
+
+      <div class="sidebar-progress">
+        <div class="xp-row"><span>Level <b id="sidebar-level">4</b></span><b id="sidebar-xp">1,240 XP</b></div>
+        <div class="progress-track"><div id="sidebar-progress" class="progress-fill"></div></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menu-toggle" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+        <div class="search-wrap"><i class="fa-solid fa-magnifying-glass"></i><input id="global-search" type="search" placeholder="Search skills, lessons, challenges..."><kbd>⌘ K</kbd></div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+          <button class="icon-btn notification-btn" id="notification-btn" aria-label="Notifications"><i class="fa-regular fa-bell"></i><span></span></button>
+          <button class="profile-chip" id="account-button" data-auth-open><span class="avatar">?</span><div><strong id="top-name">Log in</strong><small id="top-account-caption">Save your learning</small></div><i class="fa-solid fa-chevron-down"></i></button>
+        </div>
+      </header>
+
+      <section id="view" class="view" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+  <div class="toast-container" id="toast-container"></div>
+  <div class="auth-backdrop" id="auth-backdrop" hidden>
+    <section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <button class="auth-close" id="auth-close" type="button" aria-label="Close login dialog"><i class="fa-solid fa-xmark"></i></button>
+      <div class="eyebrow">SkillForge account</div>
+      <h2 id="auth-title">Welcome back</h2>
+      <p class="auth-intro" id="auth-intro">Log in to your account to continue.</p>
+      <form id="auth-form">
+        <label for="auth-email">Email address</label>
+        <input id="auth-email" type="email" autocomplete="email" required placeholder="you@example.com">
+        <label for="auth-password">Password</label>
+        <input id="auth-password" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters">
+        <p class="auth-error" id="auth-message" role="status" aria-live="polite"></p>
+        <button class="primary-btn auth-submit" id="auth-submit" type="submit">Log in</button>
+      </form>
+      <p class="auth-switch"><span id="auth-switch-prompt">New to SkillForge?</span> <button class="text-btn" id="auth-switch" type="button">Create an account</button></p>
+      <button class="text-btn auth-reset" id="auth-reset" type="button">Forgot password?</button>
+    </section>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
